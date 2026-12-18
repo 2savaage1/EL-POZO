@@ -9,26 +9,6 @@ st.set_page_config(
     layout="wide",
 )
 
-st.markdown(
-    """
-    <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-
-    html, body, [class*="css"] {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    }
-    h1, h2, h3, .stSubheader {
-        font-family: 'Plus Jakarta Sans', sans-serif !important;
-        letter-spacing: -0.02em;
-    }
-    input, .stDataFrame, code {
-        font-family: 'JetBrains Mono', monospace !important;
-        font-variant-numeric: tabular-nums;
-    }
-    </style>
-    """,
-    unsafe_allow_html=True,
-)
 
 ESPN_TEAM_URLS = {
     "NBA": "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams?limit=50",
@@ -669,8 +649,8 @@ def evaluate_betting(
 # ---------------------------------------------------------------------------
 # UI Layout
 # ---------------------------------------------------------------------------
-st.title("EL POZO Unified Multi-Sport Model (v2.0)")
-st.caption("3-Method Efficiency & Qualification Engine · NHL · NBA · CBB · NFL · NCAAF")
+st.title("EL POZO 3-Method Efficiency & Projection Model")
+st.caption("Lightweight projection engine for NBA, CBB, NFL, CFB, and NHL.")
 
 league = st.radio("Select League", ["NBA", "CBB", "NFL", "CFB", "NHL"], horizontal=True)
 
@@ -826,8 +806,7 @@ elif league in ("NBA", "CBB"):
         a_ppg = st.number_input("Team A PPG", value=float(def_a_ppg), step=0.1, format="%.2f", key=f"{league}_a_ppg_{team_a_name}")
         a_opp = st.number_input("Team A Opp PPG", value=float(def_a_opp), step=0.1, format="%.2f", key=f"{league}_a_opp_{team_a_name}")
         a_pace = st.number_input("Team A Pace", value=float(def_a_pace), step=0.1, format="%.2f", key=f"{league}_a_pace_{team_a_name}")
-        a_star_out = st.number_input("Team A Injury Replacement Adj (PPG)", value=0.0, step=0.5, format="%.1f",
-                                     help="-3.0 to -4.0 for one 20+ PPG star; -7.0 for 3-5 rotation players out")
+        a_star_out = st.number_input("Team A Star/Starter Out Adj (PPG)", value=0.0, step=0.5, format="%.1f")
 
     with col2:
         st.subheader("Team B")
@@ -852,8 +831,7 @@ elif league in ("NBA", "CBB"):
         b_ppg = st.number_input("Team B PPG", value=float(def_b_ppg), step=0.1, format="%.2f", key=f"{league}_b_ppg_{team_b_name}")
         b_opp = st.number_input("Team B Opp PPG", value=float(def_b_opp), step=0.1, format="%.2f", key=f"{league}_b_opp_{team_b_name}")
         b_pace = st.number_input("Team B Pace", value=float(def_b_pace), step=0.1, format="%.2f", key=f"{league}_b_pace_{team_b_name}")
-        b_star_out = st.number_input("Team B Injury Replacement Adj (PPG)", value=0.0, step=0.5, format="%.1f",
-                                     help="-3.0 to -4.0 for one 20+ PPG star; -7.0 for 3-5 rotation players out")
+        b_star_out = st.number_input("Team B Star/Starter Out Adj (PPG)", value=0.0, step=0.5, format="%.1f")
 
     st.subheader("Market Lines & Context")
     m1, m2, m3, m4 = st.columns(4)
